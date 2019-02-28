@@ -1,5 +1,29 @@
+Create and Configure Dynamodb:
 
+Create table, name it tasks.
 
+Notes:
+  1) Table name will be used in Lambda function
+  2) Table schema : 
+        Table name: tasks
+        Primary Key: taskid
+        SortKey: userid
+        Secondary index: userid-index from userid key
+  3) Lambda should have query access to tasks and tasks/*
 
+From the AWS console, select DynamoDB from the list of services.
 
-https://github.com/farassadek/AWS-ssm-console/blob/master/Documentation/images/dynamodb/1.png
+Select Create table.
+![](https://raw.githubusercontent.com/farassadek/AWS-ssm-console/master/Documentation/images/dynamodb/1.png)
+
+Enter the Table name and Primary key info with Partition key and sort key (composite) as shown below. Just make sure that userid and
+taskid are in small letters.
+![](https://raw.githubusercontent.com/farassadek/AWS-ssm-console/master/Documentation/images/dynamodb/2.png)
+
+Scroll to the bottom, ensure that Use default settings is checked, and
+select Create.
+![](https://raw.githubusercontent.com/farassadek/AWS-ssm-console/master/Documentation/images/dynamodb/3.png)
+
+![](https://raw.githubusercontent.com/farassadek/AWS-ssm-console/master/Documentation/images/dynamodb/4.png)
+
+From the table console, Create an index from the Indexes tab.
